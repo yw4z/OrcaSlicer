@@ -704,6 +704,8 @@ CaliPageActionPanel::CaliPageActionPanel(wxWindow* parent,
 {
     m_parent = parent;
 
+    SetBackgroundColour(parent->GetBackgroundColour());
+
     wxWindow* btn_parent = this;
 
     if (cali_mode == CalibMode::Calib_PA_Line) {

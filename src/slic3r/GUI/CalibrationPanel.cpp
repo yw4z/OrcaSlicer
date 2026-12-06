@@ -482,7 +482,7 @@ CalibrationPanel::CalibrationPanel(wxWindow* parent, wxWindowID id, const wxPoin
     : wxPanel(parent, id, pos, size, style),
     m_mobjectlist_popup(SelectMObjectPopup(this))
 {
-    SetBackgroundColour(*wxWHITE);
+    SetBackgroundColour(wxColour("#FEFFFF")); // ORCA match sidebar background color
 
     init_tabpanel();
 
