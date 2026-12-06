@@ -400,7 +400,7 @@ static const constexpr std::array<std::pair<const char *, const char *>, 12> ADD
         {L("Add Precise Seam"),      "menu_precise_seam_enforced"},   // ~ModelVolumeType::PRECISE_SEAM_ENFORCED
         {L("Add Precise Seam"),      "menu_precise_seam_blocked"},    // ~ModelVolumeType::PRECISE_SEAM_BLOCKED
         {L("Add Precise Seam"),      "menu_precise_seam_neutral"},    // ~ModelVolumeType::PRECISE_SEAM_NEUTRAL
-        {L("Add Painted Modifier"),  "menu_add_painted_modifier"},    // ~ModelVolumeType::PAINTED_MODIFIER
+        {L("Painted Modifier"),      "menu_add_painted_modifier"},    // ~ModelVolumeType::PAINTED_MODIFIER
 }};
 
 // Note: id accords to type of the sub-object (adding volume), so sequence of the menu items is important
@@ -839,11 +839,9 @@ void MenuFactory::append_menu_items_add_volume(wxMenu* menu)
         wxMenu* sub_menu = append_submenu_add_generic(menu, ModelVolumeType(type));
         append_submenu(menu, sub_menu, wxID_ANY, _(item.first), "", icon_name,
             []() { return obj_list()->is_instance_or_object_selected(); }, m_parent);
-
-        if (type == int(ModelVolumeType::PARAMETER_MODIFIER))
-            append_menu_item_add_painted_modifier(menu, []() { return obj_list()->is_instance_or_object_selected(); });
     }
 
+    append_menu_item_add_painted_modifier(menu, []() { return obj_list()->is_instance_or_object_selected(); });
     append_menu_item_layers_editing(menu);
 }
 
@@ -1957,7 +1955,7 @@ void MenuFactory::create_painted_modifier_menu()
         [](wxCommandEvent&) {
             if (const ModelVolume *volume = obj_list()->get_selected_model_volume(); volume != nullptr && volume->is_painted_modifier())
                 obj_list()->open_painted_modifier_tool(*volume);
-        }, "", menu);
+        }, "cog", menu);
     append_menu_item_rename(menu);
     // The scene selects the whole instance while a painted modifier is selected, so delete through the list.
     append_menu_item(menu, wxID_ANY, _L("Delete"), _L("Delete the selected painted modifier"),
