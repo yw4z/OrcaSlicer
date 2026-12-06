@@ -125,7 +125,7 @@ SavePresetDialog::Item::Item(Preset::Type type, const std::string &suffix, wxBox
 
     sizer->Add(label_top, 0, wxEXPAND | wxLEFT | wxTOP, BORDER_W);
     sizer->AddSpacer(FromDIP(5));
-    sizer->Add(input_sizer_h, 0, wxALIGN_CENTER|wxLEFT|wxRIGHT, BORDER_W);
+    sizer->Add(input_sizer_h, 0, wxLEFT|wxRIGHT, BORDER_W);
     sizer->AddSpacer(FromDIP(5));
     sizer->Add(m_valid_label, 0, wxEXPAND | wxLEFT | wxRIGHT, BORDER_W);
 
