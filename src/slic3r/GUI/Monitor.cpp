@@ -127,7 +127,7 @@ MonitorPanel::MonitorPanel(wxWindow* parent, wxWindowID id, const wxPoint& pos, 
     : wxPanel(parent, id, pos, size, style),
     m_select_machine(SelectMachinePopup(this))
 {
-    SetBackgroundColour(*wxWHITE);
+    SetBackgroundColour(wxColour("#FEFFFF")); // ORCA match sidebar background color
 #ifdef __WINDOWS__
     SetDoubleBuffered(true);
 #endif //__WINDOWS__

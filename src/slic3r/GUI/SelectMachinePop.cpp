@@ -1026,6 +1026,7 @@ void EditDevNameDialog::on_edit_name(wxCommandEvent &e)
 PinCodePanel::PinCodePanel(wxWindow* parent, int type, wxWindowID winid /*= wxID_ANY*/, const wxPoint& pos /*= wxDefaultPosition*/, const wxSize& size /*= wxDefaultSize*/)
  {
      wxPanel::Create(parent, winid, pos);
+     SetBackgroundColour(parent->GetBackgroundColour());
      Bind(wxEVT_PAINT, &PinCodePanel::OnPaint, this);
      SetSize(SELECT_MACHINE_ITEM_SIZE);
      SetMaxSize(SELECT_MACHINE_ITEM_SIZE);
