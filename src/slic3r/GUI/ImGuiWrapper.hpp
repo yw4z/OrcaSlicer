@@ -474,6 +474,7 @@ public:
     static const ImVec4 COL_HOVER;
     static const ImVec4 COL_ACTIVE;
     static const ImVec4 COL_TITLE_BG;
+    static const ImVec4 COL_TITLE_BG_DARK;
     static const ImVec4 COL_WINDOW_BG;
     static const ImVec4 COL_WINDOW_BG_DARK;
     static const ImVec4 COL_TOOLBAR_BG;
