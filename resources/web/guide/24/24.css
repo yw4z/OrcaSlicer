@@ -1,5 +1,9 @@
 
 /* UNIQUE STYLES */
 #CreateBtn {
+	margin: 0 15px 0 0;
+}
+
+#CheckNewPrintersBtn {
 	margin: 0 auto 0 0;
 }
