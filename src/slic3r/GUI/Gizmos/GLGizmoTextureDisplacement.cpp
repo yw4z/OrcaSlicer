@@ -8905,7 +8905,7 @@ void GLGizmoTextureDisplacement::on_render_input_window(float x, float y, float 
             : m_tool_type == ToolType::GAP_FILL    ? m_shortcuts_gap_fill 
             : m_shortcuts_sliders; // the sliders are there whether or not a painting tool is
 
-        ImGui::SetCursorPosY(row_y + (row_h - icon_h) * .5f); // center vertically
+        ImGui::SetCursorPosY(std::round(row_y + (row_h - icon_h) * .5f)); // center vertically
         ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(int(m_imgui->scaled(.5f)), style.ItemSpacing.y));
         GLGizmoUtils::render_tooltip_button(m_imgui, m_parent, shortcut, x, y);
         ImGui::SameLine();
