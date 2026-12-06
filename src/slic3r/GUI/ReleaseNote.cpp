@@ -1513,9 +1513,10 @@ InputIpAddressDialog::InputIpAddressDialog(wxWindow *parent)
     m_input_top_sizer->Add(m_input_area, 0, wxRIGHT | wxEXPAND, FromDIP(18));
 
     m_tips_cafile = new Label(ip_input_top_panel, _L("HTTPS CA File"));
-    m_input_cafile = new wxTextCtrl(ip_input_top_panel, wxID_ANY);
-    m_input_cafile->SetMinSize(wxSize(FromDIP(260), FromDIP(28)));
-    m_input_cafile->SetMaxSize(wxSize(FromDIP(260), FromDIP(28)));
+    m_input_cafile = new TextInput(ip_input_top_panel, wxEmptyString);
+    // 226 = 356 (total width of 2 input boxes above) - 120(Parameter utton width) - 10 (spacing)
+    m_input_cafile->SetMinSize(wxSize(FromDIP(226), FromDIP(28))); 
+    m_input_cafile->SetMaxSize(wxSize(FromDIP(226), FromDIP(28)));
 
     m_button_cafile = new Button(ip_input_top_panel, _L("Browse") + " " + dots);
     m_button_cafile->SetStyle(ButtonStyle::Regular, ButtonType::Parameter);
@@ -1524,7 +1525,7 @@ InputIpAddressDialog::InputIpAddressDialog(wxWindow *parent)
         wxFileDialog openFileDialog(this, _L("Open CA certificate file"), "", "", filemasks,
                                     wxFD_OPEN | wxFD_FILE_MUST_EXIST);
         if (openFileDialog.ShowModal() != wxID_CANCEL)
-            m_input_cafile->SetValue(openFileDialog.GetPath());
+            m_input_cafile->GetTextCtrl()->SetValue(openFileDialog.GetPath());
     });
 
     auto cafile_input_sizer = new wxBoxSizer(wxHORIZONTAL);
@@ -1638,8 +1639,8 @@ InputIpAddressDialog::InputIpAddressDialog(wxWindow *parent)
     m_button_manual_setup->Hide();
 
     m_sizer_button->AddStretchSpacer();
-    m_sizer_button->Add(m_button_manual_setup, 0, wxALL, FromDIP(5));
-    m_sizer_button->Add(m_button_ok, 0, wxALL, FromDIP(5));
+    m_sizer_button->Add(m_button_manual_setup, 0, wxLEFT, FromDIP(5));
+    m_sizer_button->Add(m_button_ok, 0, wxLEFT, FromDIP(5));
     // m_sizer_button->Add(m_button_cancel, 0, wxALL, FromDIP(5));
     m_sizer_button->Layout();
 
@@ -1723,7 +1724,7 @@ InputIpAddressDialog::InputIpAddressDialog(wxWindow *parent)
     m_sizer_body->Add(m_trouble_shoot, 0, wxLEFT|wxRIGHT|wxEXPAND, FromDIP(20));
     m_sizer_body->Add(0, 0, 0, wxTOP, FromDIP(8));
     m_sizer_body->Add(m_sizer_button, 0, wxLEFT|wxRIGHT|wxEXPAND, FromDIP(20));
-    m_sizer_body->Add(0, 0, 0, wxTOP, FromDIP(10));
+    m_sizer_body->Add(0, 0, 0, wxTOP, FromDIP(20));
     m_sizer_body->Layout();
 
     switch_input_panel(0);
@@ -1936,9 +1937,9 @@ void InputIpAddressDialog::on_ok(wxMouseEvent& evt)
         config.opt_string("print_host") = str_ip;
         config.opt_string("printhost_port") = port;
         if (!is_bbl_agent() && Http::ca_file_supported())
-            config.opt_string("printhost_cafile") = m_input_cafile->GetValue().ToStdString();
+            config.opt_string("printhost_cafile") = m_input_cafile->GetTextCtrl()->GetValue().ToStdString();
     }
-    std::string str_ca_file = is_bbl_agent() ? into_u8(m_input_cafile->GetValue().Strip(wxString::both)) : std::string();
+    std::string str_ca_file = is_bbl_agent() ? into_u8(m_input_cafile->GetTextCtrl()->GetValue().Strip(wxString::both)) : std::string();
 
     token_.reset(this, nop_deleter);
     m_thread = new boost::thread(boost::bind(&InputIpAddressDialog::workerThreadFunc, this, str_ip, str_access_code, str_sn, str_model_id, str_name, str_ca_file));
@@ -1965,7 +1966,7 @@ void InputIpAddressDialog::init_cafile_input()
         if (config.has("printhost_cafile"))
             ca_file = from_u8(config.opt_string("printhost_cafile"));
     }
-    m_input_cafile->ChangeValue(ca_file);
+    m_input_cafile->GetTextCtrl()->ChangeValue(ca_file);
 }
 
 bool InputIpAddressDialog::is_bbl_agent() const
@@ -1995,7 +1996,7 @@ void InputIpAddressDialog::on_send_retry()
     // check support function
     if (!m_obj) return;
     const bool        bbl_agent = is_bbl_agent();
-    const std::string ca_file   = into_u8(m_input_cafile->GetValue().Strip(wxString::both));
+    const std::string ca_file   = into_u8(m_input_cafile->GetTextCtrl()->GetValue().Strip(wxString::both));
     if (!m_obj->is_support_send_to_sdcard) {
         if (bbl_agent)
             m_obj->set_ca_file(ca_file);

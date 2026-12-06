@@ -332,7 +332,7 @@ public:
     Label* m_test_wrong_msg{ nullptr };
     TextInput* m_input_ip{ nullptr };
     TextInput* m_input_access_code{ nullptr };
-    wxTextCtrl* m_input_cafile{ nullptr };
+    TextInput* m_input_cafile{ nullptr };
     Button* m_button_cafile{ nullptr };
     TextInput* m_input_printer_name{ nullptr };
     TextInput* m_input_sn{ nullptr };
