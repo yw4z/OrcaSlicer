@@ -7384,35 +7384,27 @@ void GLGizmoTextureDisplacement::on_render_input_window(float x, float y, float 
         ImGui::AlignTextToFramePadding();
         heading(_L("Texture displacement"));
 
-        const std::string labels[2] = { _u8L_CONTEXT("Standard", "Mode"), _u8L("Pro") };
-        const float       seg_pad   = m_imgui->scaled(0.5f);
-        const float seg_w[2] = { ImGui::CalcTextSize(labels[0].c_str()).x + 2.f * seg_pad, ImGui::CalcTextSize(labels[1].c_str()).x + 2.f * seg_pad };
+        ImGui::PushStyleColor(ImGuiCol_FrameBg        , m_is_dark_mode ? ImVec4(.153f, .153f, .165f, 1.f)  : ImVec4(.851f, .851f, .851f, 1.f)); // #27272A : #D9D9D9
+        ImGui::PushStyleColor(ImGuiCol_Button         , m_is_dark_mode ? ImGuiWrapper::COL_ORCA_DARK       : ImGuiWrapper::COL_ORCA);
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered  , m_is_dark_mode ? ImGuiWrapper::COL_ORCA_HOVER_DARK : ImGuiWrapper::COL_ORCA_HOVER);
+        ImGui::PushStyleColor(ImGuiCol_Text           , m_is_dark_mode ? ImVec4(1.f, 1.f, 1.f, .55f) : ImVec4(0.f, 0.f, 0.f, .55f));
+        ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(8.f * scale, 5.f * scale));
+
+        const std::vector<std::string> labels = { _u8L_CONTEXT("Standard", "Mode"), _u8L("Pro") };
+        const float seg_w[2] = { 
+            std::max(ImGui::CalcTextSize("0000000").x, ImGui::CalcTextSize(labels[0].c_str()).x) + style.FramePadding.x * 2.f,
+            std::max(ImGui::CalcTextSize("0000000").x, ImGui::CalcTextSize(labels[1].c_str()).x) + style.FramePadding.x * 2.f
+        };
         ImGui::SameLine();
         ImGui::SetCursorPosX(std::max(ImGui::GetCursorPosX(), x0 + panel_w - (seg_w[0] + seg_w[1] + gap_s + icon_sm)));
 
         // Standard / Pro is a mode, not an option: Standard hides every mesh-preparation control and folds
         // the whole recipe into Bake, Pro shows all of it and hands the ordering to the user.
-        const ImVec2 seg_min = ImGui::GetCursorScreenPos();
-        ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(0.f, style.ItemSpacing.y));
-        ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 0.f);
         m_imgui->disabled_begin(busy);
-        for (int m = 0; m < 2; ++m) {
-            if (m > 0)
-                ImGui::SameLine();
-            const bool on = m_panel_mode == m;
-            ImGui::PushStyleColor(ImGuiCol_Button, on ? orca : ImVec4(0.f, 0.f, 0.f, 0.f));
-            ImGui::PushStyleColor(ImGuiCol_ButtonHovered, on ? orca : ImVec4(orca.x, orca.y, orca.z, 0.25f));
-            ImGui::PushStyleColor(ImGuiCol_ButtonActive, orca);
-            ImGui::PushStyleColor(ImGuiCol_Text, on ? ImVec4(1.f, 1.f, 1.f, 1.f) : style.Colors[ImGuiCol_TextDisabled]);
-            const bool clicked = ImGui::Button((labels[m] + "##panel_mode").c_str(), ImVec2(seg_w[m], frame_h));
-            ImGui::PopStyleColor(4);
-            hover_tip(m == 0 ? _u8L("Standard - pick a texture, paint where it goes, press Bake. Everything the "
-                                   "mesh needs is done for you in that one step.") :
-                               _u8L("Pro - the mesh preparation is yours to run: Remesh, Subdivide and Bake as "
-                                   "separate steps, with every setting on show. For when Standard's result is "
-                                   "not what you wanted and you know why."));
-            if (clicked && !on) {
-                m_panel_mode = m;
+        int panel_mode = m_panel_mode;
+        if (m_imgui->multi_switch("##fill_mode", labels, panel_mode)) {
+            if(m_panel_mode != panel_mode){
+                m_panel_mode = panel_mode;
                 store_panel_state();
                 if (!pro_mode()) {
                     // Leaving the subdivision preview open would strand a wireframe whose controls just
@@ -7426,10 +7418,18 @@ void GLGizmoTextureDisplacement::on_render_input_window(float x, float y, float 
                 m_parent.set_as_dirty();
             }
         }
+        if (ImGui::IsItemHovered()) {
+            std::string tip;
+            tip += _u8L("Standard - pick a texture, paint where it goes, press Bake. Everything the "
+                        "mesh needs is done for you in that one step.") + "\n";
+            tip += _u8L("Pro - the mesh preparation is yours to run: Remesh, Subdivide and Bake as "
+                        "separate steps, with every setting on show. For when Standard's result is "
+                        "not what you wanted and you know why.");
+            m_imgui->tooltip(tip, ImGui::GetFontSize() * 20.0f);
+        }
+        ImGui::PopStyleColor(4);
+        ImGui::PopStyleVar(1);
         m_imgui->disabled_end();
-        ImGui::PopStyleVar(2);
-        ImGui::GetWindowDrawList()->AddRect(seg_min, ImVec2(ImGui::GetItemRectMax().x, seg_min.y + frame_h),
-                                            ImGui::GetColorU32(col_frame), style.FrameRounding);
 
         ImGui::SameLine(0.f, gap_s);
         if (icon_button(806, "canvas_drag.svg", icon_sm, m_undocked ? _L("Dock panel") : _L("Undock panel"),
