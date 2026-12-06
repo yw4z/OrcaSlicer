@@ -649,6 +649,7 @@ AuFolderPanel::AuFolderPanel(wxWindow *parent, AuxiliaryFolderType type, wxWindo
     wxBoxSizer *sizer_main = new wxBoxSizer(wxVERTICAL);
 
     m_scrolledWindow = new wxScrolledWindow(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxHSCROLL | wxVSCROLL);
+    m_scrolledWindow->SetBackgroundColour(AUFILE_GREY300);
     m_scrolledWindow->SetScrollRate(5, FromDIP(20));
     wxBoxSizer *sizer_body = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *sizer_top  = new wxBoxSizer(wxHORIZONTAL);
@@ -782,6 +783,7 @@ AuxiliaryPanel::AuxiliaryPanel(wxWindow *parent, wxWindowID id, const wxPoint &p
     m_main_sizer = new wxBoxSizer(wxHORIZONTAL);
     m_main_sizer->Add(m_tabpanel, 1, wxEXPAND | wxLEFT, 0);
     SetSizerAndFit(m_main_sizer);
+    SetBackgroundColour(wxColour("#FEFFFF"));
     Bind(wxEVT_SIZE, &AuxiliaryPanel::on_size, this);
     Bind(EVT_AUXILIARY_IMPORT, &AuxiliaryPanel::on_import_file, this);
 
