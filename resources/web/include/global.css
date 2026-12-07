@@ -66,6 +66,7 @@ TabCtrl tabs changes its positions because of font width change
   --bg-color-secondary    : #F4F4F4;
   --bg-color-alt          : #F0F0F0;
   --bg-color-sidebar      : #FEFFFF;   /*matches sidebar background on BBL Device, Project, Calibration, Multi device pages*/
+  --bg-color-track        : #D9D9D9;   /*Switch / MultiSwitch / Slider track color*/
   --disabled-bg           : #F0F0F1;   /*Disabled control background (combobox, checkbox, input...)*/
                                        /*IMPORTANT - Using RGBA instead RGB causing combo dropdowns using incorrect color*/
   --checked-bg            : #BFE1DE;   /*main color with 25% opacity. checked menu item bg on combox, active tab control bg...*/
@@ -133,6 +134,7 @@ TabCtrl tabs changes its positions because of font width change
   --bg-color-secondary    : #36363B;
   --bg-color-alt          : #242428;
   --bg-color-sidebar      : #242428;   /*matches sidebar background on BBL Device, Project, Calibration, Multi device pages*/
+  --bg-color-track        : #27272A;   /*Switch / MultiSwitch / Slider track color*/
   --disabled-bg           : #333337;   /*Disabled control background (combobox, checkbox, input...)*/
                                        /*IMPORTANT - Using RGBA instead RGB causing combo dropdowns using incorrect color*/
   --checked-bg            : #223C3C;   /*main color with 25% opacity. checked menu item bg on combox, active tab control bg...*/
@@ -991,12 +993,14 @@ CONTROLLING
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   flex: 0 0 auto;
   margin: 0;                            /* overrides label:has(input[type="checkbox"]) in dialog/css/common.css */
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
+  --knob-size: 18px;
+  --knob-margin: 3px;
+  gap: var(--knob-margin);
 }
 /* The attribute is in the selector so common.css `input[type="checkbox"]` cannot resize or
    border the stretched input; a plain class lost to it. */
@@ -1015,10 +1019,9 @@ CONTROLLING
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   box-sizing: border-box;
-  height: 26px;
-  border: 2px solid var(--bg-color-secondary);
+  height: calc(var(--knob-size) + calc(var(--knob-margin) * 2));
   border-radius: 20px;
-  background: var(--bg-color-secondary);
+  background: var(--bg-color-track);
   pointer-events: none;
   transition: background-color .2s, border-color .2s;
 }
@@ -1054,25 +1057,25 @@ CONTROLLING
 /* knob type: short track, round knob, track takes the main color when on */
 .SwitchTypeKnob .SwitchSlider {
   display: block;
-  width: 40px;
-  height: 22px;
-  border-color: var(--dimmed-color);    /* --border-color matches the surface behind the track */
+  width: calc(var(--knob-size) * 2 + calc(var(--knob-margin) * 3));
+  height: calc(var(--knob-size) + calc(var(--knob-margin) * 2));
 }
 .SwitchTypeKnob .SwitchSlider::before {
-  top: 2px;
-  left: 2px;
-  width: 14px;
-  height: 14px;
+  top: var(--knob-margin);
+  left: var(--knob-margin);
+  width: var(--knob-size);
+  height: var(--knob-size);
   border-radius: 50%;
-  background: var(--dimmed-color);
+  background: var(--fg-light-fixed);
+  opacity: .8;
 }
 .SwitchTypeKnob .SwitchCheck:checked + .SwitchSlider {
-  border-color: var(--main-color);
   background: var(--main-color);
 }
 .SwitchTypeKnob .SwitchCheck:checked + .SwitchSlider::before {
-  left: calc(100% - 16px);
+  right: calc(100% - calc(var(--knob-size) - var(--knob-margin)));
   background: var(--button-fg-light);
+  opacity: 1;
 }
 /* states */
 .SwitchCheck:focus-visible + .SwitchSlider {
@@ -1083,9 +1086,15 @@ CONTROLLING
 .SwitchContainer:has(.SwitchCheck:disabled) {
   cursor: default;
 }
-.SwitchCheck:disabled + .SwitchSlider {
-  opacity: .5;
+
+.SwitchContainer:has(.SwitchCheck:disabled) .SwitchSlider::before {
+  opacity: .2;
 }
+
+.SwitchContainer:has(.SwitchCheck:checked:disabled) .SwitchSlider {
+  background: var(--bg-color-track);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .SwitchSlider,
   .SwitchSlider::before,
