@@ -927,7 +927,7 @@ CONTROLLING
 .CheckBoxContainer.loading .CheckBoxCtrl {
   border-radius: 50%;
   border-width: 1px;
-  border-color: var(--dimmed-color);
+  border-color: var(--bg-color);
   border-top-color: var(--main-color-fixed);
   background: transparent;
   animation: checkbox-spin 0.8s linear infinite;
